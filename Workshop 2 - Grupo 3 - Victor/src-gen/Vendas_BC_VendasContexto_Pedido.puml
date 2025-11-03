@@ -1,0 +1,53 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Pedido' Aggregate" <<Rectangle>> {
+	class Pedido <<(A,#fffab8) Aggregate Root>> {
+		String pedidoId
+		Cliente cliente
+		List<ItemPedido> itens
+		DestinoEntrega destinoFinal
+		StatusPedido statusAtual
+	}
+	class ItemPedido <<(E,DarkSeaGreen) Entity>> {
+		String produtoId
+		int qtdSolicitada
+		double precoUnitario
+		DetalheProduto detalhe
+	}
+	class Cliente <<(E,DarkSeaGreen) Entity>> {
+		String clienteId
+		String nomeCompleto
+		String documento
+		DestinoEntrega enderecoCobranca
+	}
+	class DestinoEntrega <<(V,DarkSeaGreen) Value Object>> {
+		String rua
+		String cidade
+		String cep
+		String complemento
+	}
+	class DetalheProduto <<(V,DarkSeaGreen) Value Object>> {
+		String nome
+		String categoria
+		String fabricante
+	}
+	class StatusPedido <<(V,DarkSeaGreen) Value Object>> {
+		String situacaoAtual
+		Date ultimaAtualizacao
+	}
+	class PedidoConfirmado <<(E,#ff9f4b) Domain Event>> {
+	}
+	class ClienteRegistrado <<(E,#ff9f4b) Domain Event>> {
+	}
+}
+Pedido --> DestinoEntrega : destinoFinal
+Cliente --> DestinoEntrega : enderecoCobranca
+Pedido --> StatusPedido : statusAtual
+Pedido "1" *--> "*" ItemPedido : itens
+Pedido --> Cliente : cliente
+ItemPedido --> DetalheProduto : detalhe
+
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+
+skinparam componentStyle uml2
+
+component [VendasContexto]
+component [EntregasContexto]
+component [PagamentosContexto]
+
+interface "Upstream-Downstream" as EntregasContexto_to_VendasContexto
+[VendasContexto] --> EntregasContexto_to_VendasContexto : OPEN_HOST_SERVICE, PUBLISHED_LANGUAGE
+EntregasContexto_to_VendasContexto <.. [EntregasContexto] : consume
+
+interface "Upstream-Downstream" as PagamentosContexto_to_VendasContexto
+[VendasContexto] --> PagamentosContexto_to_VendasContexto : OPEN_HOST_SERVICE
+PagamentosContexto_to_VendasContexto <.. [PagamentosContexto] : use via ANTICORRUPTION_LAYER
+
+[EntregasContexto]<-->[PagamentosContexto] : Partnership
+
+
+
+@enduml

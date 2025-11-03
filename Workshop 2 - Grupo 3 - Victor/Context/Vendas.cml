@@ -1,0 +1,120 @@
+ContextMap {
+  contains VendasContexto, EntregasContexto, PagamentosContexto
+  
+  VendasContexto [U,OHS,PL]->[D] EntregasContexto
+  VendasContexto [U,OHS]->[D,ACL] PagamentosContexto
+  EntregasContexto [P]<->[P] PagamentosContexto
+}
+
+BoundedContext VendasContexto {
+  Aggregate Pedido {
+    Entity Pedido {
+      aggregateRoot
+      String pedidoId
+      - Cliente cliente
+      - List<ItemPedido> itens
+      - DestinoEntrega destinoFinal
+      - StatusPedido statusAtual
+    }
+    
+    Entity ItemPedido {
+      String produtoId
+      int qtdSolicitada
+      double precoUnitario
+      - DetalheProduto detalhe
+    }
+    
+    Entity Cliente {
+      String clienteId
+      String nomeCompleto
+      String documento
+      - DestinoEntrega enderecoCobranca
+    }
+    
+    ValueObject DestinoEntrega {
+      String rua
+      String cidade
+      String cep
+      String complemento
+    }
+    
+    ValueObject DetalheProduto {
+      String nome
+      String categoria
+      String fabricante
+    }
+    
+    ValueObject StatusPedido {
+      String situacaoAtual
+      Date ultimaAtualizacao
+    }
+    
+    DomainEvent PedidoConfirmado
+    DomainEvent ClienteRegistrado
+  }
+}
+
+BoundedContext EntregasContexto {
+  Aggregate Remessa {
+    Entity Remessa {
+      aggregateRoot
+      String remessaId
+      String pedidoReferencia
+      - EtapaRemessa etapaCorrente
+      - Trajeto trajeto
+    }
+    
+    Entity Trajeto {
+      String trajetoId
+      - PontoLocal origem
+      - PontoLocal destino
+      double kmEstimados
+    }
+    
+    ValueObject PontoLocal {
+      String endereco
+      String regiao
+      String referencia
+    }
+    
+    ValueObject EtapaRemessa {
+      String descricao
+      Date inicio
+      boolean concluida
+    }
+    
+    DomainEvent RemessaCriada
+    DomainEvent TransporteEmAndamento
+    DomainEvent EntregaFinalizada
+  }
+}
+
+BoundedContext PagamentosContexto {
+  Aggregate Fatura {
+    Entity Fatura {
+      aggregateRoot
+      String faturaId
+      String pedidoAssociado
+      double valorTotal
+      - EstadoFatura estado
+      - CondicoesPgto condicoes
+    }
+    
+    Entity CondicoesPgto {
+      String formaPagamento
+      int qtdParcelas
+      Date dataPrimeiraParcela
+      double descontoAplicado
+    }
+    
+    ValueObject EstadoFatura {
+      String status
+      Date dataAlteracao
+      double valorPendente
+    }
+    
+    DomainEvent FaturaEmitida
+    DomainEvent PagamentoAprovado
+    DomainEvent FaturaQuitada
+  }
+}

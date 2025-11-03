@@ -1,0 +1,15 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Usuarios' Aggregate" <<Rectangle>> {
+	class Usuario <<(A,#fffab8) Aggregate Root>> {
+		Long id
+		String nome
+		String enderecoEmail
+		String telefone
+	}
+}
+
+
+@enduml

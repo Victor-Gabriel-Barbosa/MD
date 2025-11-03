@@ -1,0 +1,35 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Fatura' Aggregate" <<Rectangle>> {
+	class Fatura <<(A,#fffab8) Aggregate Root>> {
+		String faturaId
+		String pedidoAssociado
+		double valorTotal
+		EstadoFatura estado
+		CondicoesPgto condicoes
+	}
+	class CondicoesPgto <<(E,DarkSeaGreen) Entity>> {
+		String formaPagamento
+		int qtdParcelas
+		Date dataPrimeiraParcela
+		double descontoAplicado
+	}
+	class EstadoFatura <<(V,DarkSeaGreen) Value Object>> {
+		String status
+		Date dataAlteracao
+		double valorPendente
+	}
+	class FaturaEmitida <<(E,#ff9f4b) Domain Event>> {
+	}
+	class PagamentoAprovado <<(E,#ff9f4b) Domain Event>> {
+	}
+	class FaturaQuitada <<(E,#ff9f4b) Domain Event>> {
+	}
+}
+Fatura --> CondicoesPgto : condicoes
+Fatura --> EstadoFatura : estado
+
+
+@enduml

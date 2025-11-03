@@ -1,0 +1,68 @@
+ContextMap SistemaBiblioteca {
+  contains UsuariosContexto, LivrosContexto, EmprestimosContexto
+
+  // Relacionamentos entre contextos
+  UsuariosContexto [U, OHS, PL] -> [D, CF] EmprestimosContexto
+  LivrosContexto [U, OHS, PL] -> [D, CF] EmprestimosContexto
+}
+
+BoundedContext UsuariosContexto {
+  domainVisionStatement = "Gerencia usuários da biblioteca"
+
+  Aggregate Usuarios {
+    Entity Usuario {
+      aggregateRoot
+
+      Long id key 
+      String nome
+      String enderecoEmail
+      String telefone
+    }
+  }
+}
+
+BoundedContext LivrosContexto {
+  domainVisionStatement = "Gerencia catálogo de livros"
+
+  Aggregate Catalogo {
+    Entity Livro {
+      aggregateRoot
+
+      String isbn key
+      String titulo
+      String autor
+      int paginas
+      boolean disponivel
+      Date dataPublicacao
+    }
+  }
+}
+
+BoundedContext EmprestimosContexto {
+  type = FEATURE
+  domainVisionStatement = "Gerencia empréstimos de livros"
+
+  Aggregate Emprestimos {
+    Entity Emprestimo {
+      aggregateRoot
+
+      Long id key
+      Long usuarioId
+      String livroIsbn
+      Date dataEmprestimo
+      Date dataDevolucao
+      boolean devolvido
+      - Status status
+    }
+
+    Entity Renovacao {
+      Long emprestimoId
+      Date dataRenovacao
+      String motivo
+    }
+
+    ValueObject Status {
+      String codigo
+    }
+  }
+}

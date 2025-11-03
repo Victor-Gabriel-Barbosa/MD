@@ -1,0 +1,27 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Emprestimos' Aggregate" <<Rectangle>> {
+	class Emprestimo <<(A,#fffab8) Aggregate Root>> {
+		Long id
+		Long usuarioId
+		String livroIsbn
+		Date dataEmprestimo
+		Date dataDevolucao
+		boolean devolvido
+		Status status
+	}
+	class Renovacao <<(E,DarkSeaGreen) Entity>> {
+		Long emprestimoId
+		Date dataRenovacao
+		String motivo
+	}
+	class Status <<(V,DarkSeaGreen) Value Object>> {
+		String codigo
+	}
+}
+Emprestimo --> Status : status
+
+
+@enduml

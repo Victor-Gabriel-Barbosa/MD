@@ -1,0 +1,30 @@
+@startuml
+
+skinparam componentStyle uml2
+
+component [UsuariosContexto]
+note right of [UsuariosContexto]
+Gerencia usuários da biblioteca 
+
+end note
+component [LivrosContexto]
+note right of [LivrosContexto]
+Gerencia catálogo de livros 
+end note
+component [EmprestimosContexto]
+note right of [EmprestimosContexto]
+Gerencia empréstimos de livros 
+
+end note
+
+interface "Upstream-Downstream" as EmprestimosContexto_to_UsuariosContexto
+[UsuariosContexto] --> EmprestimosContexto_to_UsuariosContexto : OPEN_HOST_SERVICE, PUBLISHED_LANGUAGE
+EmprestimosContexto_to_UsuariosContexto <.. [EmprestimosContexto] : use as CONFORMIST
+
+interface "Upstream-Downstream" as EmprestimosContexto_to_LivrosContexto
+[LivrosContexto] --> EmprestimosContexto_to_LivrosContexto : OPEN_HOST_SERVICE, PUBLISHED_LANGUAGE
+EmprestimosContexto_to_LivrosContexto <.. [EmprestimosContexto] : use as CONFORMIST
+
+
+
+@enduml

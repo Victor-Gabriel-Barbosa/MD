@@ -1,0 +1,17 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Catalogo' Aggregate" <<Rectangle>> {
+	class Livro <<(A,#fffab8) Aggregate Root>> {
+		String isbn
+		String titulo
+		String autor
+		int paginas
+		boolean disponivel
+		Date dataPublicacao
+	}
+}
+
+
+@enduml

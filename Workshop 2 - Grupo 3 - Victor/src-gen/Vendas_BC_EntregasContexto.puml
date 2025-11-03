@@ -1,0 +1,41 @@
+@startuml
+
+skinparam componentStyle uml2
+
+package "'Remessa' Aggregate" <<Rectangle>> {
+	class Remessa <<(A,#fffab8) Aggregate Root>> {
+		String remessaId
+		String pedidoReferencia
+		EtapaRemessa etapaCorrente
+		Trajeto trajeto
+	}
+	class Trajeto <<(E,DarkSeaGreen) Entity>> {
+		String trajetoId
+		double kmEstimados
+		PontoLocal origem
+		PontoLocal destino
+	}
+	class PontoLocal <<(V,DarkSeaGreen) Value Object>> {
+		String endereco
+		String regiao
+		String referencia
+	}
+	class EtapaRemessa <<(V,DarkSeaGreen) Value Object>> {
+		String descricao
+		Date inicio
+		boolean concluida
+	}
+	class RemessaCriada <<(E,#ff9f4b) Domain Event>> {
+	}
+	class TransporteEmAndamento <<(E,#ff9f4b) Domain Event>> {
+	}
+	class EntregaFinalizada <<(E,#ff9f4b) Domain Event>> {
+	}
+}
+Trajeto --> PontoLocal : origem
+Remessa --> EtapaRemessa : etapaCorrente
+Remessa --> Trajeto : trajeto
+Trajeto --> PontoLocal : destino
+
+
+@enduml
